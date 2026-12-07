@@ -7,8 +7,10 @@
   "prConcurrentLimit": 10,
   "prHourlyLimit": 5,
   "labels": ["dependencies"],
-  "dependencyDashboard": true,
-  "dependencyDashboardLabels": ["chore"],
+  "dependencyDashboard": {
+    "enabled": true,
+    "labels": ["chore"]
+  },
   "minimumReleaseAge": "14 days",
   "minimumReleaseAgeBehaviour": "timestamp-required",
   "lockFileMaintenance": {
