@@ -3,6 +3,7 @@
 # actors named in setup 001, and Renovate; for anyone else they fail.
 #
 # decisions/016-ci-and-sonarcloud.md
+# decisions/135-node-26.md
 
 name: CI
 
@@ -43,7 +44,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # Node 24 ships an older npm, which .npmrc's engine-strict refuses.
+      # Node 26 ships npm 11, which .npmrc's engine-strict refuses.
       - run: npm install --global --ignore-scripts npm@12.2.3
       # A dependency's install script is how a compromised package runs code on
       # a runner holding the repository's tokens.

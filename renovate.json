@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Why each setting is as it is: decisions/020-renovate.md",
+  "description": "Why each setting is as it is: decisions/020-renovate.md and decisions/135-node-26.md",
   "extends": ["config:recommended"],
   "timezone": "Europe/Helsinki",
   "schedule": ["before 7am on Monday"],
@@ -20,7 +20,7 @@
     {
       "customType": "regex",
       "description": [
-        "CI and Railway's build install an exact npm, because Node 24's bundled npm is older than .npmrc's engine-strict accepts.",
+        "CI and Railway's build install an exact npm, because Node's bundled npm, 11 on the 26 line, is older than .npmrc's engine-strict accepts.",
         "tests/unit/config/renovate.test.ts checks this pattern matches every npm@<version> in ci.yml and .railway/railway.ts."
       ],
       "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/", "/^\\.railway/railway\\.ts$/"],
@@ -45,7 +45,7 @@
         "Raise this together with .nvmrc when the app moves to a newer even-numbered Node."
       ],
       "matchPackageNames": ["@types/node"],
-      "allowedVersions": "<25"
+      "allowedVersions": "<27"
     },
     {
       "description": [
@@ -58,7 +58,7 @@
     },
     {
       "description": [
-        "Only even-numbered Node lines are proposed for .nvmrc: engines refuses 25, as jsdom does."
+        "Only even-numbered Node lines are proposed for .nvmrc: those are the lines that become LTS, and jsdom refused 25."
       ],
       "matchManagers": ["nvm"],
       "allowedVersions": "/^\\d*[02468]\\./"

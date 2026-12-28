@@ -63,7 +63,7 @@ export type ImportReading =
 // which no field accepts, as the form accepts only digits.
 const NOT_WHOLE = Symbol("not a whole number");
 
-// Node 24 gives a reviver each primitive's source text, which TypeScript's
+// Node gives a reviver each primitive's source text, which TypeScript's
 // signature leaves out.
 function wholeNumbersOnly(_key: string, value: unknown, context: { source: string }) {
   return typeof value === "number" && !/^-?\d+$/.test(context.source) ? NOT_WHOLE : value;

@@ -9,10 +9,8 @@ with the clone; this step installs what it runs on.
 
 ## Step 1 — Node and npm
 
-Node 24.15 or later on the 24 line, or 26 and later, and npm 12 or later.
-Node 25 is not supported: jsdom, which the unit tests run in, does not accept
-it, and `engines` follows jsdom's range, `^24.15.0 || >=26`. `.nvmrc`
-names an exact 24 release that satisfies `engines`. With nvm:
+Node 26 or later, and npm 12 or later, as `engines` in `package.json` asks.
+`.nvmrc` names an exact 26 release. With nvm:
 
 ```bash
 nvm install    # reads .nvmrc
@@ -21,8 +19,8 @@ npm install -g npm@12
 ```
 
 `.npmrc` sets `engine-strict`, so `npm ci` refuses a Node or npm older than
-`engines` in `package.json` asks for, rather than installing anyway. Node 24
-comes with an older npm, so the upgrade is needed once per Node install.
+`engines` in `package.json` asks for, rather than installing anyway. Node 26
+comes with npm 11, so the upgrade is needed once per Node install.
 
 ## Step 2 — Install
 

@@ -10,6 +10,7 @@
  * decisions/029-sign-in.md
  * decisions/f001-trainer-side.md
  * decisions/063-database-backups.md
+ * decisions/135-node-26.md
  */
 import {
   bucket,
@@ -27,7 +28,7 @@ import {
 export const REGION = "europe-west4-drams3a";
 
 /**
- * Railpack's install step. Node 24 ships an older npm than .npmrc's engine-strict
+ * Railpack's install step. Node 26 ships npm 11, older than .npmrc's engine-strict
  * accepts, so npm 12 runs the install through npx; a global install lands off
  * Railpack's path. Install scripts are skipped, as in CI.
  */
