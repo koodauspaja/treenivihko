@@ -30,8 +30,8 @@ close it if it does, since the committed file is the configuration.
 | Automerge | off | Every update gets CI, SonarCloud, Sourcery and a human merge |
 | `npm@<version>` in `ci.yml` | a custom manager | CI installs an exact npm; Renovate bumps it like a dependency |
 | `typescript` | below 7 | Next's plugin and build type check need TypeScript's JS API, which 7 does not ship |
-| `@types/node` | below 25 | The types follow the Node line `.nvmrc` names |
-| A Node major in `.nvmrc` | waits for approval in the Dependency Dashboard, and only even-numbered lines are proposed | The `@types/node` hold has to move with it, by hand, and `engines` refuses 25 |
+| `@types/node` | below 27 | The types follow the Node line `.nvmrc` names |
+| A Node major in `.nvmrc` | waits for approval in the Dependency Dashboard, and only even-numbered lines are proposed | The `@types/node` hold has to move with it, by hand, and only even-numbered lines become LTS |
 | GitHub Actions | every update waits for approval in the Dependency Dashboard | The SonarCloud job runs `checkout`, `setup-node` and `download-artifact` on the runner before its steps receive `SONAR_TOKEN`, and then the scan action itself; a release is read before it runs |
 
 The GitHub Actions pins (`@<sha> # v<version>`) and `.nvmrc` are updated by
